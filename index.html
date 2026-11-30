@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>九号仪表主题设计与量产规范</title><style>
+:root{--bg:#0c1017;--panel:#121a25;--line:#1f2b3a;--txt:#eef3fa;--dim:#8fa1b6;--acc:#30e694;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font-family:system-ui,-apple-system,'Noto Sans SC',sans-serif;line-height:1.6;}
+.wrap{max-width:920px;margin:0 auto;padding:40px 20px 60px;}
+.hero{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:36px;}
+.kicker{color:var(--acc);font-size:12px;letter-spacing:.18em;margin:0 0 14px;}
+.hero h1{font-size:40px;line-height:1.2;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;}
+.lede{color:var(--dim);font-size:15px;max-width:620px;margin:0 0 26px;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 12px;}
+.stats b{display:block;font-size:22px;color:#fff;}
+.stats span{font-size:11px;color:var(--dim);}
+h2{font-size:19px;margin:0 0 6px;letter-spacing:.02em;}
+.sub{color:var(--dim);font-size:13px;margin:0 0 18px;}
+.block{padding:26px 0;border-bottom:1px solid var(--line);}
+.pal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.sw{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:12px;}
+.chip{width:26px;height:26px;border-radius:6px;flex:0 0 auto;border:1px solid #ffffff22;}
+.sw b{font-family:ui-monospace,monospace;font-size:11px;color:#fff;}
+.sw i{color:var(--acc);font-style:normal;font-size:11px;}
+.sw em{color:var(--dim);font-style:normal;font-size:11px;margin-left:auto;text-align:right;}
+.grid-note{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.grid-note div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;}
+.grid-note b{display:block;font-size:13px;margin-bottom:4px;}
+.grid-note span{font-size:12px;color:var(--dim);}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 18px;}
+.card header{margin-bottom:10px;}
+.card h3{margin:0 0 4px;font-size:15px;}
+.card header p{margin:0;font-size:11px;color:var(--dim);}
+.card code{font-family:ui-monospace,monospace;color:#a9c4e0;}
+.board{border-radius:8px;overflow:hidden;border:1px solid #ffffff14;}
+.board svg{display:block;width:100%;height:auto;}
+.flow{margin:0;padding-left:20px;font-size:13px;}
+.flow li{margin-bottom:10px;}
+.flow b{display:inline-block;min-width:52px;}
+.flow span{color:var(--dim);}
+.foot{padding-top:24px;font-size:13px;color:var(--dim);}
+.foot b{color:#fff;}
+.fine{font-size:11px;color:#5d6c7e;}
+@media (max-width:640px){
+  .hero h1{font-size:28px;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .pal,.grid-note{grid-template-columns:1fr;}
+  .sw em{display:none;}
+}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--line:#d8dfe8;--txt:#12181f;--dim:#5a6a7d;--acc:#0d8a5a;}
+  body{background:#fff;color:#12181f;}
+  .wrap{max-width:none;padding:0;}
+  .card{break-inside:avoid;page-break-inside:avoid;margin-bottom:12px;}
+  @page{size:A4 landscape;margin:10mm;}
+}
+</style></head><body><div class="wrap">
+<header class="hero">
+  <p class="kicker">NINEBOT DASH · THEME DESIGN</p>
+  <h1>九号仪表主题<br>设计与量产规范</h1>
+  <p class="lede">848×480 画布下的主题重绘、配色体系与图层组织，配套一条从资源解包到整包回写的量产流程。</p>
+  <div class="stats">
+    <div><b>9</b><span>套完整主题</span></div>
+    <div><b>572</b><span>个功率/速度图层</span></div>
+    <div><b>6</b><span>档速度刻度</span></div>
+    <div><b>848×480</b><span>画布分辨率</span></div>
+  </div>
+</header>
+
+<section class="block">
+  <h2>01 配色体系</h2>
+  <p class="sub">全部 274 个文本元素按语义分层，跨 9 套主题收敛到一张色板：深底、白主数值、灰蓝标签，状态色只有四类。</p>
+  <div class="pal"><div class="sw"><span class="chip" style="background:#a7b4cb"></span><b>#A7B4CB</b><i>次级标签</i><em>字段名、单位注释</em></div>
+<div class="sw"><span class="chip" style="background:#ffffff"></span><b>#FFFFFF</b><i>主数值</i><em>速度大字、功率、里程</em></div>
+<div class="sw"><span class="chip" style="background:#30e694"></span><b>#30E694</b><i>正向状态</i><em>回收、电量、续航</em></div>
+<div class="sw"><span class="chip" style="background:#0bd3f0"></span><b>#0BD3F0</b><i>单位强调</i><em>KM/H</em></div>
+<div class="sw"><span class="chip" style="background:#ffa63d"></span><b>#FFA63D</b><i>峰值</i><em>峰值功率</em></div>
+<div class="sw"><span class="chip" style="background:#ffbf29"></span><b>#FFBF29</b><i>档位</i><em>档位、功率单位</em></div>
+<div class="sw"><span class="chip" style="background:#435065"></span><b>#435065</b><i>浅色主题标签</i><em>daylight 的字段名</em></div>
+<div class="sw"><span class="chip" style="background:#a9b2c3"></span><b>#A9B2C3</b><i>扩展·中性</i><em>单主题标签色</em></div>
+<div class="sw"><span class="chip" style="background:#101521"></span><b>#101521</b><i>底色 / 浅色主题主数值</i><em>深底打底；daylight 里作主数值</em></div>
+<div class="sw"><span class="chip" style="background:#f23664"></span><b>#F23664</b><i>警示</i><em>超速、异常</em></div></div>
+</section>
+
+<section class="block">
+  <h2>02 版式与图层</h2>
+  <p class="sub">仪表按「中心主数值 + 左侧状态列 + 右侧功率簇 + 底部行程栏」分区；功率与速度各有一组 28 / 40 张位图图层随数值切换，文字用 JSON 坐标叠加在上层。</p>
+  <div class="grid-note">
+    <div><b>主数值区</b><span>速度大字居中偏左，字号由元素框高度决定，约 1.0×</span></div>
+    <div><b>状态列</b><span>左缘 x≈30，字段名 12px、数值 17–20px，纵向 44px 节距</span></div>
+    <div><b>功率簇</b><span>右侧 x≈630 起，档位/实时功率/回收/峰值四行</span></div>
+    <div><b>行程栏</b><span>底部 y≈387–442，等宽三列，标签 10px + 数值 20px</span></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>03 主题版式重绘</h2>
+  <p class="sub">依据各主题的布局资源（文本坐标、字号框、颜色、图层数）重绘，用于核对版式节奏与配色一致性。</p>
+  <section class="card"><header><h3>Sport 运动</h3><p>资源 ID <code>sport</code> · 文本元素 32 · 功率图层 28 · 速度图层 40 · 刻度 25 / 40 / 60 / 80 / 100 / 120 km/h · 底色 #101521（深）</p></header><div class="board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 480" width="848" height="480" role="img" aria-label="sport">
+<rect width="848" height="480" fill="#101521"/>
+<rect x="0.5" y="0.5" width="847" height="479" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="34.0" y="87.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">电机功率</text>
+<text x="174.0" y="87.0" fill="#ffbf29" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">3</text>
+<text x="119.0" y="168.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="21.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">1240</text>
+<text x="119.0" y="194.5" fill="#ffbf29" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">W</text>
+<text x="34.0" y="241.0" fill="#ffa63d" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="1.2">峰值 2680</text>
+<text x="133.0" y="241.0" fill="#30e694" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">回收 9</text>
+<text x="34.0" y="296.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="1.2">本次骑行  TRIP</text>
+<text x="140.0" y="297.0" fill="#30e694" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="1.2">车电 78</text>
+<text x="34.0" y="336.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">里程</text>
+<text x="142.0" y="336.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">12.4 km</text>
+<text x="34.0" y="380.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">时长</text>
+<text x="142.0" y="380.5" fill="#00d8a6" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">00:23</text>
+<text x="34.0" y="424.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">续航</text>
+<text x="142.0" y="424.5" fill="#30e694" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">46</text>
+<text x="348.5" y="73.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">GPS</text>
+<text x="499.0" y="73.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">142</text>
+<text x="322.7" y="336.8" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">0</text>
+<text x="307.3" y="261.9" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">20</text>
+<text x="344.3" y="195.1" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">40</text>
+<text x="416.0" y="168.5" fill="#a7b4cb" fill-opacity="0.61" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">60</text>
+<text x="487.7" y="195.1" fill="#a7b4cb" fill-opacity="0.61" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">80</text>
+<text x="524.7" y="261.9" fill="#a7b4cb" fill-opacity="0.61" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">100</text>
+<text x="509.3" y="336.8" fill="#a7b4cb" fill-opacity="0.61" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">120</text>
+<text x="416.0" y="270.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="82.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">68</text>
+<text x="416.5" y="338.5" fill="#0bd3f0" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2">KM / H</text>
+<text x="311.5" y="380.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">BRK</text>
+<text x="519.0" y="380.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">ACC</text>
+<text x="630.0" y="292.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="1.2">极速 MAX</text>
+<text x="736.0" y="292.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="1.2">均速 AVG</text>
+<text x="674.0" y="316.5" fill="#ffa63d" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">2680</text>
+<text x="777.0" y="316.5" fill="#0bd3f0" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">32.6</text>
+<text x="213.0" y="21.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">17:50</text>
+</svg></div></section>
+<section class="card"><header><h3>Track Pro 赛道</h3><p>资源 ID <code>trackpro</code> · 文本元素 27 · 功率图层 28 · 速度图层 40 · 刻度 25 / 40 / 60 / 80 / 100 / 120 km/h · 底色 #101521（深）</p></header><div class="board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 480" width="848" height="480" role="img" aria-label="trackpro">
+<rect width="848" height="480" fill="#101521"/>
+<rect x="0.5" y="0.5" width="847" height="479" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="21.0" y="114.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">0</text>
+<text x="211.7" y="114.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">20</text>
+<text x="402.3" y="114.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">40</text>
+<text x="593.0" y="114.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">60</text>
+<text x="103.5" y="154.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">GPS</text>
+<text x="201.0" y="233.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="119.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">68</text>
+<text x="396.5" y="266.5" fill="#ffbf29" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="43.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">.4</text>
+<text x="514.0" y="194.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">KM/H</text>
+<text x="458.0" y="266.5" fill="#00e894" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="1.2">车电 78</text>
+<text x="71.5" y="327.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">BRK</text>
+<text x="548.0" y="327.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">ACC</text>
+<text x="628.0" y="290.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">实时功率</text>
+<text x="628.0" y="309.5" fill="#ffbf29" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">三档</text>
+<text x="760.5" y="299.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">1240</text>
+<text x="628.0" y="344.5" fill="#30e694" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">回收 9</text>
+<text x="717.0" y="344.5" fill="#ffa63d" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="1.2">峰值 2680</text>
+<text x="28.0" y="392.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">本次里程</text>
+<text x="98.5" y="432.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.8" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">12.4</text>
+<text x="191.0" y="392.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">最高车速</text>
+<text x="261.5" y="432.0" fill="#ffa63d" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.8" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">2680</text>
+<text x="354.0" y="392.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">平均车速</text>
+<text x="424.5" y="432.0" fill="#0bd3f0" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.8" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">32.6</text>
+<text x="517.0" y="392.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">骑行时长</text>
+<text x="587.5" y="432.0" fill="#00e894" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.8" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">00:23</text>
+<text x="680.0" y="392.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">剩余续航</text>
+<text x="750.5" y="432.0" fill="#30e694" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.8" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">46</text>
+<text x="213.0" y="21.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">17:50</text>
+</svg></div></section>
+<section class="card"><header><h3>Daylight 日间</h3><p>资源 ID <code>daylight</code> · 文本元素 22 · 功率图层 28 · 速度图层 40 · 刻度 25 / 40 / 60 / 80 / 100 / 120 km/h · 底色 #F2F5F9（浅）</p></header><div class="board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 480" width="848" height="480" role="img" aria-label="daylight">
+<rect width="848" height="480" fill="#f2f5f9"/>
+<rect x="0.5" y="0.5" width="847" height="479" fill="none" stroke="#000000" stroke-opacity="0.12"/>
+<text x="46.0" y="91.5" fill="#435065" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="12.6" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">本次里程</text>
+<text x="118.0" y="150.5" fill="#101521" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="24.4" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">12.4</text>
+<text x="118.0" y="197.5" fill="#0068ff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">km</text>
+<text x="46.0" y="262.5" fill="#435065" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="12.6" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">骑行时长</text>
+<text x="118.0" y="321.5" fill="#101521" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="24.4" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">00:23</text>
+<text x="118.0" y="368.5" fill="#16976a" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">min:sec</text>
+<text x="356.5" y="88.0" fill="#142031" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">GPS</text>
+<text x="487.0" y="88.0" fill="#555555" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">142</text>
+<text x="412.5" y="206.0" fill="#101521" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="116.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">68</text>
+<text x="413.5" y="303.0" fill="#0068ff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">KM/H</text>
+<text x="255.0" y="371.0" fill="#435065" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">0</text>
+<text x="381.8" y="371.0" fill="#435065" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">10</text>
+<text x="508.6" y="371.0" fill="#435065" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">20</text>
+<text x="572.0" y="371.0" fill="#435065" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">25</text>
+<text x="630.0" y="296.0" fill="#435065" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">极速</text>
+<text x="748.5" y="296.5" fill="#db7420" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="12.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">2680 km/h</text>
+<text x="630.0" y="336.5" fill="#b85a18" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">三档</text>
+<text x="750.5" y="337.0" fill="#101521" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">1240</text>
+<text x="40.0" y="434.5" fill="#101521" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="12.6" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">均速 32.6 km/h   ·   续航 46</text>
+<text x="372.5" y="434.5" fill="#101521" fill-opacity="0.92" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">BRK</text>
+<text x="588.0" y="434.5" fill="#101521" fill-opacity="0.92" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">ACC</text>
+<text x="213.0" y="21.0" fill="#101521" fill-opacity="0.92" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">17:50</text>
+</svg></div></section>
+<section class="card"><header><h3>BMW Sport</h3><p>资源 ID <code>bmwSport</code> · 文本元素 36 · 功率图层 28 · 速度图层 40 · 刻度 25 / 40 / 60 / 80 / 100 / 120 km/h · 底色 #101521（深）</p></header><div class="board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 480" width="848" height="480" role="img" aria-label="bmwSport">
+<rect width="848" height="480" fill="#101521"/>
+<rect x="0.5" y="0.5" width="847" height="479" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="61.0" y="72.5" fill="#0bd3f0" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="1.2">动态 PRO</text>
+<text x="104.5" y="97.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">GPS</text>
+<text x="199.0" y="75.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="11.8" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">里程</text>
+<text x="321.0" y="73.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">12.4</text>
+<text x="392.0" y="77.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">km</text>
+<text x="199.0" y="99.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">航向 142</text>
+<text x="536.5" y="74.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.8" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">78</text>
+<text x="576.0" y="74.0" fill="#94e531" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">车电</text>
+<text x="532.0" y="100.0" fill="#0bd3f0" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="11.8" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">46</text>
+<text x="46.5" y="134.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="11.8" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">SE</text>
+<text x="115.0" y="134.0" fill="#ff821f" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="11.8" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">1.02G</text>
+<text x="142.5" y="156.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">0.8</text>
+<text x="142.5" y="204.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">0.4</text>
+<text x="142.5" y="252.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">0</text>
+<text x="280.5" y="189.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="109.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">68</text>
+<text x="420.5" y="233.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="12.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">km/h</text>
+<text x="426.5" y="146.5" fill="#0bd3f0" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="19.3" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">标准</text>
+<text x="532.0" y="192.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="21.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">1240</text>
+<text x="476.0" y="218.5" fill="#ffbf29" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">实时功率</text>
+<text x="492.0" y="246.0" fill="#30e694" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">9</text>
+<text x="526.0" y="246.0" fill="#ffa63d" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="1.2">峰值 2680</text>
+<text x="58.0" y="345.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">0</text>
+<text x="178.0" y="313.6" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">20</text>
+<text x="328.0" y="293.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">40</text>
+<text x="488.0" y="293.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">60</text>
+<text x="648.0" y="293.0" fill="#ff243a" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">80</text>
+<text x="808.0" y="293.0" fill="#ff243a" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">100</text>
+<text x="35.0" y="437.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">计时</text>
+<text x="181.0" y="436.0" fill="#000000" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.8" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">00:23</text>
+<text x="305.0" y="437.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">极速</text>
+<text x="433.0" y="436.0" fill="#ffa63d" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.8" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">2680</text>
+<text x="517.0" y="440.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">km/h</text>
+<text x="575.0" y="437.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">均速</text>
+<text x="702.5" y="436.0" fill="#0bd3f0" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.8" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">32.6</text>
+<text x="786.0" y="440.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">km/h</text>
+<text x="213.0" y="21.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">17:50</text>
+</svg></div></section>
+<section class="card"><header><h3>Hyperdrive</h3><p>资源 ID <code>hyperdrive</code> · 文本元素 34 · 功率图层 28 · 速度图层 40 · 刻度 25 / 40 / 60 / 80 / 100 / 120 km/h · 底色 #101521（深）</p></header><div class="board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 480" width="848" height="480" role="img" aria-label="hyperdrive">
+<rect width="848" height="480" fill="#101521"/>
+<rect x="0.5" y="0.5" width="847" height="479" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="96.0" y="70.5" fill="#c16cff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="12.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2">H Y P E R D R I V E</text>
+<text x="79.0" y="96.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">142</text>
+<text x="542.5" y="72.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">GPS</text>
+<text x="24.0" y="135.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">车电</text>
+<text x="61.0" y="159.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">78</text>
+<text x="24.0" y="405.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">续航</text>
+<text x="75.0" y="429.0" fill="#30e694" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="13.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">46</text>
+<text x="205.0" y="359.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">0</text>
+<text x="161.9" y="286.6" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">5</text>
+<text x="167.4" y="202.6" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">10</text>
+<text x="219.6" y="136.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">15</text>
+<text x="300.0" y="111.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">20</text>
+<text x="380.4" y="136.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">25</text>
+<text x="432.6" y="202.6" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">30</text>
+<text x="438.1" y="286.6" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">35</text>
+<text x="395.0" y="359.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">40</text>
+<text x="300.0" y="186.5" fill="#c16cff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2">H Y P E R</text>
+<text x="300.5" y="251.5" fill="#f1dfff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="85.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">68</text>
+<text x="300.0" y="311.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2">K M / H</text>
+<text x="300.0" y="343.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="18.5" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">1240</text>
+<text x="300.0" y="370.5" fill="#ffbf29" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">3</text>
+<text x="548.0" y="126.5" fill="#30e694" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">加速</text>
+<text x="548.0" y="252.5" fill="#f13561" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">制动</text>
+<text x="539.5" y="188.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="11.8" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">1.02</text>
+<text x="555.0" y="210.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">G</text>
+<text x="533.0" y="305.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">里程</text>
+<text x="576.0" y="330.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">12.4</text>
+<text x="627.0" y="305.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">计时</text>
+<text x="670.0" y="330.5" fill="#0bd3f0" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">00:23</text>
+<text x="721.0" y="305.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">极速</text>
+<text x="764.0" y="330.5" fill="#f676bc" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">2680</text>
+<text x="532.0" y="358.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">速度曲线</text>
+<text x="670.0" y="358.5" fill="#0bd3f0" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">均速 32.6 km/h</text>
+<text x="213.0" y="21.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">17:50</text>
+</svg></div></section>
+<section class="card"><header><h3>Firefly 萤火</h3><p>资源 ID <code>firefly</code> · 文本元素 28 · 功率图层 28 · 速度图层 40 · 刻度 25 / 40 / 60 / 80 / 100 / 120 km/h · 底色 #101521（深）</p></header><div class="board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 480" width="848" height="480" role="img" aria-label="firefly">
+<rect width="848" height="480" fill="#101521"/>
+<rect x="0.5" y="0.5" width="847" height="479" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="556.5" y="66.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">GPS</text>
+<text x="119.1" y="330.6" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">0</text>
+<text x="87.8" y="246.3" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">20</text>
+<text x="139.1" y="172.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">40</text>
+<text x="228.9" y="172.5" fill="#a7b4cb" fill-opacity="0.61" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">60</text>
+<text x="280.2" y="246.3" fill="#a7b4cb" fill-opacity="0.61" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">80</text>
+<text x="248.9" y="330.6" fill="#a7b4cb" fill-opacity="0.61" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">100</text>
+<text x="182.5" y="249.5" fill="#f5ffea" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="81.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">68</text>
+<text x="183.5" y="304.5" fill="#78f4dc" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2">K M / H</text>
+<text x="183.5" y="343.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="17.6" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">1240</text>
+<text x="131.0" y="367.5" fill="#ffbf29" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">三档</text>
+<text x="630.0" y="292.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">车电</text>
+<text x="742.0" y="292.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">续航</text>
+<text x="669.5" y="315.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">78</text>
+<text x="767.0" y="315.5" fill="#78f4dc" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">46</text>
+<text x="34.0" y="429.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">里程</text>
+<text x="98.0" y="450.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="13.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">12.4</text>
+<text x="175.0" y="429.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">计时</text>
+<text x="239.0" y="450.0" fill="#78f4dc" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="13.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">00:23</text>
+<text x="315.0" y="429.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">极速</text>
+<text x="379.0" y="450.0" fill="#f9d06e" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="13.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">2680</text>
+<text x="455.0" y="429.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">均速</text>
+<text x="519.0" y="450.0" fill="#78f4dc" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="13.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">32.6</text>
+<text x="633.0" y="429.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">峰值输出</text>
+<text x="678.0" y="449.5" fill="#ffa63d" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="12.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">2680</text>
+<text x="731.0" y="429.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">最大回收</text>
+<text x="772.5" y="449.5" fill="#30e694" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="12.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">9</text>
+<text x="213.0" y="21.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">17:50</text>
+</svg></div></section>
+<section class="card"><header><h3>Blade 刃</h3><p>资源 ID <code>blade</code> · 文本元素 31 · 功率图层 28 · 速度图层 0 · 刻度 25 / 40 / 60 / 80 / 100 / 120 km/h · 底色 #101521（深）</p></header><div class="board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 480" width="848" height="480" role="img" aria-label="blade">
+<rect width="848" height="480" fill="#101521"/>
+<rect x="0.5" y="0.5" width="847" height="479" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="445.0" y="76.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">里程</text>
+<text x="523.0" y="73.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="19.3" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">12.4</text>
+<text x="585.5" y="78.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">km</text>
+<text x="207.5" y="171.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="113.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">68</text>
+<text x="411.0" y="130.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="11.8" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">km/h</text>
+<text x="446.0" y="219.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">功率</text>
+<text x="536.0" y="214.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="21.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">1240</text>
+<text x="598.0" y="222.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">W</text>
+<text x="446.0" y="257.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">峰值</text>
+<text x="538.0" y="254.5" fill="#ffa63d" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">2680</text>
+<text x="598.0" y="258.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="7.6" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">W</text>
+<text x="28.0" y="290.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="11.8" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">均速</text>
+<text x="127.5" y="290.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">32.6</text>
+<text x="192.0" y="295.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">km/h</text>
+<text x="30.0" y="324.5" fill="#000000" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">极速</text>
+<text x="127.5" y="325.0" fill="#000000" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">2680</text>
+<text x="192.0" y="327.0" fill="#000000" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">km/h</text>
+<text x="42.0" y="421.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">回收</text>
+<text x="86.5" y="421.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">25</text>
+<text x="363.5" y="410.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">40</text>
+<text x="573.5" y="323.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">60</text>
+<text x="830.5" y="323.5" fill="#ff243a" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">80</text>
+<text x="709.0" y="352.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">车电</text>
+<text x="781.0" y="361.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="19.3" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">78</text>
+<text x="781.0" y="386.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">%</text>
+<text x="126.0" y="460.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">GPS</text>
+<text x="300.0" y="460.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">续航</text>
+<text x="394.5" y="458.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="13.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">46</text>
+<text x="452.0" y="460.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">航向</text>
+<text x="558.5" y="458.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="13.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">142°</text>
+<text x="213.0" y="21.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">17:50</text>
+</svg></div></section>
+<section class="card"><header><h3>Kinetik</h3><p>资源 ID <code>kinetik</code> · 文本元素 26 · 功率图层 28 · 速度图层 40 · 刻度 25 / 40 / 60 / 80 / 100 / 120 km/h · 底色 #101521（深）</p></header><div class="board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 480" width="848" height="480" role="img" aria-label="kinetik">
+<rect width="848" height="480" fill="#101521"/>
+<rect x="0.5" y="0.5" width="847" height="479" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="129.0" y="74.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">GPS</text>
+<text x="419.0" y="74.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2">K I N E T I K</text>
+<text x="54.0" y="112.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">极速</text>
+<text x="90.0" y="146.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="22.7" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">2680</text>
+<text x="156.0" y="112.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">均速</text>
+<text x="192.0" y="146.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="22.7" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">32</text>
+<text x="54.0" y="232.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">里程</text>
+<text x="173.0" y="230.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">12.4 km</text>
+<text x="54.0" y="304.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">航向</text>
+<text x="173.0" y="302.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">142</text>
+<text x="420.0" y="222.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="92.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">68</text>
+<text x="419.5" y="289.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">km/h</text>
+<text x="284.0" y="325.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">回收</text>
+<text x="537.5" y="326.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">68</text>
+<text x="421.0" y="334.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="20.2" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">W</text>
+<text x="357.0" y="363.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">实时功率</text>
+<text x="557.0" y="271.5" fill="#f23664" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">满载</text>
+<text x="724.0" y="365.5" fill="#f23664" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="17.6" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">W</text>
+<text x="627.0" y="390.5" fill="#f23664" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">峰值功率</text>
+<text x="54.0" y="397.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">车电</text>
+<text x="514.5" y="396.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">78</text>
+<text x="54.0" y="437.0" fill="#f23664" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">续航</text>
+<text x="502.0" y="436.0" fill="#f23664" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="13.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">46</text>
+<text x="762.0" y="422.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">+3</text>
+<text x="627.0" y="451.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">均速差值</text>
+<text x="213.0" y="21.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">17:50</text>
+</svg></div></section>
+<section class="card"><header><h3>Virtual Cockpit</h3><p>资源 ID <code>virtualCockpit</code> · 文本元素 38 · 功率图层 28 · 速度图层 40 · 刻度 25 / 40 / 60 / 80 / 100 / 120 km/h · 底色 #101521（深）</p></header><div class="board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 480" width="848" height="480" role="img" aria-label="virtualCockpit">
+<rect width="848" height="480" fill="#101521"/>
+<rect x="0.5" y="0.5" width="847" height="479" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="315.8" y="334.4" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">0</text>
+<text x="284.2" y="239.1" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">20</text>
+<text x="326.7" y="148.1" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">40</text>
+<text x="420.0" y="111.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">60</text>
+<text x="513.3" y="148.1" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">80</text>
+<text x="555.8" y="239.1" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">100</text>
+<text x="524.2" y="334.4" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">120</text>
+<text x="430.5" y="185.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2">N I N E B O T</text>
+<text x="420.0" y="208.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">k m / h</text>
+<text x="420.0" y="255.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="75.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">68</text>
+<text x="420.0" y="310.5" fill="#ff243a" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.9" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">READY</text>
+<text x="318.5" y="372.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2">R E A D Y</text>
+<text x="51.0" y="124.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">电机温度</text>
+<text x="118.0" y="161.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="23.5" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">42 °C</text>
+<text x="118.0" y="193.5" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">°C</text>
+<text x="118.0" y="214.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="8.4" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">42</text>
+<text x="26.0" y="287.5" fill="#a9b2c3" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">极速</text>
+<text x="123.0" y="287.5" fill="#a9b2c3" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">均速</text>
+<text x="76.0" y="316.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="17.6" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">2680</text>
+<text x="169.5" y="317.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.8" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">32</text>
+<text x="26.0" y="360.0" fill="#a9b2c3" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">里程</text>
+<text x="144.5" y="359.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">12.4 km</text>
+<text x="26.0" y="402.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">航向</text>
+<text x="144.5" y="401.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">142</text>
+<text x="636.0" y="287.5" fill="#a9b2c3" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">车电</text>
+<text x="733.0" y="287.5" fill="#a9b2c3" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="9.2" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">状态</text>
+<text x="686.0" y="316.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="17.6" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">78</text>
+<text x="779.5" y="317.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.8" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">放电</text>
+<text x="636.0" y="360.0" fill="#a9b2c3" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">续航</text>
+<text x="754.5" y="359.5" fill="#f13561" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">46</text>
+<text x="636.0" y="402.0" fill="#f13561" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">峰值</text>
+<text x="754.5" y="401.5" fill="#f13561" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">W</text>
+<text x="94.0" y="454.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">GPS</text>
+<text x="382.5" y="453.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="16.0" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">00:23</text>
+<text x="492.0" y="455.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">海拔</text>
+<text x="588.5" y="453.5" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="14.3" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">36</text>
+<text x="690.0" y="455.0" fill="#a7b4cb" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="10.1" font-weight="500" text-anchor="start" dominant-baseline="middle" letter-spacing="0.0">量程 120 km/h</text>
+<text x="213.0" y="21.0" fill="#ffffff" fill-opacity="1.00" font-family="system-ui,-apple-system,'Noto Sans SC',sans-serif" font-size="15.1" font-weight="600" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.0">17:50</text>
+</svg></div></section>
+</section>
+
+<section class="block">
+  <h2>04 量产流程</h2>
+  <ol class="flow">
+    <li><b>解包</b><span>固件镜像按块解析，定位 ROMFS 段与主题资源目录</span></li>
+    <li><b>解密</b><span>TEA 族算法还原密钥与分组方式，得到明文资源树</span></li>
+    <li><b>取资源</b><span>导出 text.json / layers.json 与全部位图图层</span></li>
+    <li><b>改版</b><span>改配色、字号框、坐标与图层，保持字段占位符不变</span></li>
+    <li><b>回写</b><span>重新打包 ROMFS 与固件头，逐段校验长度与对齐</span></li>
+    <li><b>验证</b><span>实机烧录核对显示、字库与图层切换</span></li>
+  </ol>
+</section>
+
+<footer class="foot">
+  <p>作者：<b>—</b></p>
+  <p>联系：—</p>
+  <p><a href="assets/portfolio.pdf" style="color:#30e694">PDF 版作品集（7 页，投递用）</a></p>
+  <p class="fine">本页为设计规范与版式重绘演示，位图图层为原主题资源，未随页分发。</p>
+</footer>
+</div></body></html>
